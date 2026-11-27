@@ -25,7 +25,7 @@ Everything the browser shows is a replay of events the server emitted during the
 ```bash
 git clone https://github.com/Chloeyz13/Pathwise && cd Pathwise
 python -m venv .venv && source .venv/bin/activate
-pip install anthropic fastapi "uvicorn[standard]" duckdb
+pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
 uvicorn server:app --reload --port 8000
 ```
@@ -37,11 +37,11 @@ Optional: `export CLAUDE_MODEL=claude-opus-5-5` (default is `claude-sonnet-5-5`)
 ## Data
 
 - `data/overdose_2023.csv` — **partial** table: only the CDC 2023 age-adjusted rates that were verified while building this (WV, DC, SD, NE, US). Replace it with a full export from CDC WONDER or the NCHS Health E-Stat table and the ranking becomes complete. Any `*.csv` dropped into `data/` becomes a queryable table named after the file.
-- `data/sources/*.md` — paraphrased passages from five public documents, each with its URL in a `url:` line. Add more `.md` files to grow the library. The search is a plain keyword match; swap it for embeddings or for Anthropic's server-side web search tool when you want open-ended research.
+- `data/sources/*.md` — paraphrased passages from five public documents, each with its URL in a `url:` line. Add more `.md` files to grow the library. The search is a plain keyword match for now; moving it to embeddings or Anthropic's server-side web search is on the roadmap.
 
-## Where to take it next
+## Roadmap
 
-1. **Verification nodes.** After each `record_claim`, check that numbers in the claim appear in the cited tool outputs; emit a caveat node automatically when they don't. This catches the model mis-citing its own evidence.
-2. **Streaming.** Switch `client.messages.create` to `client.messages.stream` so the closing text types out and tool calls appear the instant they begin rather than when the turn ends.
-3. **Replace the corpus with live tools.** Web search, a SQL warehouse, a BI semantic layer. The event vocabulary doesn't change; only the tool implementations do.
-4. **Persist runs** as the event list so an analyst can reopen yesterday's analysis and scrub through it.
+1. **Verification nodes.** After each `record_claim`, check that the numbers in the claim actually appear in the cited tool outputs, and emit a caveat node automatically when they don't — catching the model mis-citing its own evidence.
+2. **Streaming.** Move from `client.messages.create` to `client.messages.stream` so the closing text types out and tool calls appear the instant they begin, not when the turn ends.
+3. **Live tools.** Replace the bundled corpus with web search, a SQL warehouse, or a BI semantic layer. The event vocabulary stays the same; only the tool implementations change.
+4. **Persisted runs.** Store each run as its event list so an analyst can reopen yesterday's analysis and scrub through it.
