@@ -1,6 +1,14 @@
-# Live Provenance
+# Pathwise
 
-A chat where Claude answers a data question with tools, and a 3D scene that builds the provenance graph (question → plan → sources → operations → findings → answer) in real time from what the model actually does.
+**See the path your AI took to its answer.**
+
+When an LLM analyzes data for you, you get a confident answer — but not which tables it queried, which documents it read, or how it connected the evidence. For a data analyst, that makes the answer hard to trust and impossible to audit.
+
+Pathwise makes the reasoning visible. You ask Claude a data question in a chat, and a 3D provenance graph (question → plan → sources → operations → findings → answer) builds itself in real time from what the model actually does — every node and edge comes from a real tool call, not a scripted animation.
+
+<!-- TODO: screenshot — run the app, finish one question, capture the 3D graph as docs/screenshot.png, then replace this comment with: ![Pathwise provenance graph](docs/screenshot.png) -->
+
+Built with FastAPI, the Anthropic API, DuckDB, and Three.js.
 
 ## How the graph becomes real (not scripted)
 
@@ -15,7 +23,7 @@ Everything the browser shows is a replay of events the server emitted during the
 ## Run it
 
 ```bash
-cd provenance-live
+git clone https://github.com/Chloeyz13/Pathwise && cd Pathwise
 python -m venv .venv && source .venv/bin/activate
 pip install anthropic fastapi "uvicorn[standard]" duckdb
 export ANTHROPIC_API_KEY=sk-ant-...
